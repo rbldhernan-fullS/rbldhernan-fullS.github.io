@@ -1,0 +1,179 @@
+/* Navegación y presentación personal. */
+.site-header, .hero, .contact {
+  color: var(--ink);
+  background: var(--night);
+}
+.header-inner, nav, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 76% 52%, #51316a 0%, transparent 40%),
+    linear-gradient(135deg, #160f20, #21152e 66%, #191022);
+}
+.header-inner { padding-block: .85rem; border-bottom: 1px solid #493751; }
+.brand { flex: 0 0 auto; }
+.brand img { width: 5rem; height: auto; }
+.hero .eyebrow, .contact h2 span { color: var(--lilac); }
+nav { flex-wrap: wrap; gap: clamp(.7rem, 3vw, 2.5rem); }
+nav a { white-space: nowrap; font-size: .95rem; text-decoration: none; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.hero h1 {
+  margin-block: 1rem;
+  font: normal clamp(4.5rem, 9vw, 8.1rem)/.88 Georgia, serif;
+  letter-spacing: -.075em;
+}
+.hero h1 em { color: var(--lilac); font-weight: normal; }
+.intro { max-width: 30rem; color: #e0d7e8; margin-block: 1.7rem; }
+.portrait {
+  justify-self: center;
+  width: min(100%, 21rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: .45rem solid #21142e;
+  box-shadow: 0 0 0 1px #9876ad, 0 0 0 1.1rem #9e6ce515, 0 0 5rem #9d62da44;
+  background: #735a86;
+  overflow: hidden;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+
+/* Catálogo: proyecto destacado y fichas de los demás repositorios. */
+.featured {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
+  margin-block: 2rem 1.25rem;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  background: linear-gradient(110deg, #2d1c41, #110c18 59%, #020203);
+  border: 1px solid #654481;
+  border-radius: .85rem;
+  color: white;
+}
+.featured p { max-width: 36ch; }
+.featured .eyebrow { color: var(--lilac); }
+.featured h3 { margin-block: .65rem; font-size: clamp(2.4rem, 5vw, 4.4rem); letter-spacing: -.05em; }
+.featured .text-link { display: inline-block; margin-top: 1.2rem; }
+.psycho-logo {
+  justify-self: center;
+  width: min(100%, 13rem);
+  mix-blend-mode: screen;
+}
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.project {
+  min-height: 11.8rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: linear-gradient(145deg, #2b1e38, #1d1628 78%);
+  overflow-wrap: anywhere;
+}
+.project:focus-within, .project:hover { border-color: #9572b9; }
+.category { color: var(--purple); }
+.project h3 { margin-block: .8rem .55rem; font-size: 1.32rem; letter-spacing: -.04em; }
+.project h3 a { text-decoration: none; }
+.project h3 a:hover { text-decoration: underline; }
+nav .icon, .project h3 .icon, .contact .actions .icon { color: var(--lilac); }
+.project h3 .icon { width: .78em; height: .78em; vertical-align: baseline; }
+.project p:last-of-type, .courses, .education-list { color: var(--muted); }
+.preview { margin: 0 0 1rem; }
+.preview a {
+  position: relative;
+  cursor: zoom-in;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: .35rem;
+  background: #100d16;
+}
+.zoom {
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  color: white;
+  background: var(--night);
+  border: 1px solid var(--lilac);
+  pointer-events: none;
+}
+.preview a:is(:hover, :focus-visible) .zoom { background: var(--purple); color: var(--night); }
+.preview img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.preview figcaption { margin-top: .4rem; color: var(--muted); font-size: .85rem; }
+.project .status {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .2rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  font-size: .85rem;
+}
+
+/* Perfil, formación y formas de contacto. */
+.biography { background: #24192f; border-block: 1px solid var(--line); }
+.split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; }
+.lead { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.4; margin-bottom: 1rem; }
+.education-list { padding: 0; margin: 0 0 2rem; list-style: none; }
+.education-list li { padding-block: .85rem; border-bottom: 1px solid var(--line); }
+.education-list li:first-child { padding-top: 0; }
+.education-list strong { display: block; color: var(--ink); }
+.courses { margin-bottom: 0; padding-left: 1.25rem; }
+.email { color: var(--lilac); font-size: clamp(1.2rem, 3vw, 2rem); overflow-wrap: anywhere; }
+.contact .actions { margin-top: 1.5rem; }
+footer { padding-block: 1.25rem; font-size: .9rem; }
+
+@media (max-width: 56rem) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .header-inner { align-items: start; }
+  nav { justify-content: end; }
+  .hero-inner, .split, .projects { grid-template-columns: 1fr; }
+  .portrait { width: min(75%, 16rem); }
+  .project { min-height: auto; }
+  .featured { grid-template-columns: 1fr; gap: 1.5rem; }
+  .psycho-logo { width: 9rem; grid-row: 1; }
+}
+
+@media (max-width: 28rem) {
+  .header-inner { flex-direction: column; }
+  nav { width: 100%; justify-content: start; gap: .25rem 1rem; }
+  nav a { padding-block: .3rem; }
+}
+
+/* El contenido también se puede leer con las animaciones desactivadas. */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner > div { animation: aparecer .55s ease-out backwards; }
+  .hero-inner .portrait { animation-delay: .12s; }
+  .project, .button { transition: transform .2s ease, background-color .2s ease, border-color .2s ease; }
+
+  @media (hover: hover) {
+    .project:hover, .button:hover { transform: translateY(-3px); }
+  }
+  @supports (animation-timeline: view()) {
+    .featured, .projects, .split h2 {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 15%;
+    }
+  }
+}
